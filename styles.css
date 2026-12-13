@@ -51,7 +51,8 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); overflow-x: clip; }
+main { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--surface-100);
@@ -59,6 +60,7 @@ body {
   font: 400 15px/23px var(--font-text);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 img, svg { display: block; }
 a { color: var(--ice-300); }
@@ -113,9 +115,8 @@ h1, h2, h3, p { margin: 0; }
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background-color .3s, border-color .3s; border-bottom: 1px solid transparent; }
 .nav.is-stuck { background: rgba(10, 16, 34, 0.92); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
 .nav__inner { max-width: calc(1120px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
-.wordmark { display: inline-flex; align-items: center; gap: var(--space-2); font: 800 15px/20px var(--font-ui); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-2); font: 800 15px/20px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
 .wordmark:hover { color: var(--ink); }
-.wordmark__square { width: 10px; height: 10px; background: var(--ink); }
 .nav__links { display: flex; gap: var(--space-6); }
 .nav__links a { font: 300 14px/20px var(--font-ui); letter-spacing: 0.01em; color: var(--ink); text-decoration: none; padding: var(--space-2) 0; border-bottom: 1px solid transparent; }
 .nav__links a:hover { color: var(--ice-200); }
@@ -218,12 +219,10 @@ h1, h2, h3, p { margin: 0; }
 .footer__links { display: flex; gap: var(--space-6); flex-wrap: wrap; }
 .footer__links a { font: 300 14px/20px var(--font-ui); color: var(--ink-muted); text-decoration: none; }
 .footer__links a:hover { color: var(--ice-200); }
-.icon-btn { width: 44px; height: 44px; border-radius: var(--radius-pill); background: var(--ink); color: var(--ink-inverse); display: grid; place-items: center; transition: box-shadow .3s; }
-.icon-btn:hover { color: var(--ink-inverse); box-shadow: var(--glow-ice); }
 .footer__fog { position: absolute; inset: auto -10% -60px -10%; height: 140px; background: radial-gradient(ellipse at 50% 100%, rgba(78, 102, 184, .55), transparent 70%); filter: blur(16px); pointer-events: none; }
 
 /* ---------- Reveal on scroll ---------- */
-.js .reveal { opacity: 0; transform: translateY(28px) scale(.98); filter: blur(4px); transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s), filter .8s ease var(--d, 0s); }
+.js .reveal { --fy: 48px; opacity: 0; transform: translate(var(--fx, 0px), var(--fy)) scale(.94); filter: blur(4px); transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s), filter .8s ease var(--d, 0s); }
 .js .reveal.is-visible { opacity: 1; transform: none; filter: none; }
 
 /* ---------- Tablet ---------- */
@@ -322,7 +321,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Back-to-top button bob */
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.icon-btn:hover svg { animation: bob .8s ease-in-out infinite; }
+.to-top:hover svg { animation: bob .8s ease-in-out infinite; }
 
 /* Floating order button (phone only) */
 .fab { display: none; }
@@ -498,12 +497,40 @@ h1, h2, h3, p { margin: 0; }
   .about__frame { aspect-ratio: 4 / 3; max-width: none; }
 }
 
+
+/* ================= Two-way scroll reveal ================= */
+/* Items slide in from the side named in data-from, and from below or above
+   depending on scroll direction. They fade out again when they leave the screen. */
+html.js[data-dir="up"] .reveal { --fy: -48px; }
+.js .reveal[data-from="left"] { --fx: -80px; }
+.js .reveal[data-from="right"] { --fx: 80px; }
+.js .card.reveal:not(.is-visible) { transform: translate(var(--fx, 0px), var(--fy)) scale(.94) rotate(calc(var(--fx, 0px) / 40px * 1deg)); }
+
+/* ================= Back-to-top button ================= */
+.to-top { position: fixed; z-index: 45; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--ink-inverse);
+  display: grid; place-items: center; cursor: pointer; box-shadow: var(--glow-ice);
+  opacity: 0; visibility: hidden; translate: 0 24px; scale: .8;
+  transition: opacity .3s ease, translate .4s cubic-bezier(.2, .8, .2, 1), scale .4s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .4s, box-shadow .3s; }
+.to-top.is-shown { opacity: 1; visibility: visible; translate: 0 0; scale: 1; transition: opacity .3s ease, translate .4s cubic-bezier(.2, .8, .2, 1), scale .4s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+.to-top:hover { box-shadow: var(--glow-ice-strong); }
+.to-top:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.to-top svg { width: 20px; height: 20px; }
+
+@media (max-width: 720px) {
+  .js .reveal[data-from="left"] { --fx: -40px; }
+  .js .reveal[data-from="right"] { --fx: 40px; }
+  html.js .reveal { --fy: 32px; }
+  html.js[data-dir="up"] .reveal { --fy: -32px; }
+  .to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-in, .frost i, .icon-btn svg, .poster, .poster__card, .poster__shine, .poster__flake, .poster__glow, .badge__dot, .price--featured { animation: none !important; }
+  .hero-in, .frost i, .to-top svg, .poster, .poster__card, .poster__shine, .poster__flake, .poster__glow, .badge__dot, .price--featured { animation: none !important; }
   .frost { display: none; }
   .hero__photo, .panel__photo, .cta__photo { animation: none !important; }
   .js .watermark { opacity: 1; letter-spacing: -0.01em; transition: none; }
-  .card, .card__img, .fab, .nav__links, .nav__links li, .btn::before { transition: none !important; }
+  .card, .card__img, .fab, .to-top, .nav__links, .nav__links li, .btn::before { transition: none !important; }
   .js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
 }

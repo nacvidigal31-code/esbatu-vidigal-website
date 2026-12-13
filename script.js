@@ -53,16 +53,20 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { if (s) spy.observe(s); });
+    spy.observe(document.querySelector(".hero")); // no link is active over the hero
 
-    // 4. Fade sections up as they enter
+    // 4. Items slide in when they enter the screen and fade out when they leave,
+    //    both when scrolling down and when scrolling back up.
     var reveal = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
+        var el = entry.target;
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          reveal.unobserve(entry.target);
+          el.classList.add("is-visible");
+        } else {
+          el.classList.remove("is-visible", "tilt-ready");
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     document.querySelectorAll(".reveal").forEach(function (el) { reveal.observe(el); });
   } else {
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
@@ -115,10 +119,20 @@
   var contact = document.getElementById("contact");
 
   // 7. Scroll progress line, hero parallax and the floating order button
-  var mouseX = 0, mouseY = 0, ticking = false;
+  var mouseX = 0, mouseY = 0, ticking = false, lastY = window.scrollY;
+  var toTop = document.querySelector(".to-top");
   function frame() {
     ticking = false;
     var y = window.scrollY;
+
+    // Scroll direction decides whether items come in from below or above
+    if (Math.abs(y - lastY) > 4) {
+      document.documentElement.setAttribute("data-dir", y > lastY ? "down" : "up");
+      lastY = y;
+    }
+
+    // Back-to-top button shows once the hero is passed
+    toTop.classList.toggle("is-shown", y > window.innerHeight * 0.6);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     nav.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : 0);
 
@@ -241,6 +255,16 @@
     }, { threshold: 0.6 });
     amounts.forEach(function (el) { priceObs.observe(el); });
   }
+
+
+  // 13. Back to top: the floating button and every link to #top
+  function goTop(e) {
+    if (e) e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    document.querySelector(".nav .wordmark").focus({ preventScroll: true });
+  }
+  toTop.addEventListener("click", goTop);
+  document.querySelectorAll('a[href="#top"]').forEach(function (a) { a.addEventListener("click", goTop); });
 
   // 6. Current year in the footer
   document.getElementById("year").textContent = new Date().getFullYear();

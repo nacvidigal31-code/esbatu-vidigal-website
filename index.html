@@ -21,7 +21,7 @@
     <div class="nav__progress" aria-hidden="true"></div>
     <div class="nav__inner">
       <a class="wordmark" href="#top" aria-label="Es Batu Vidigal Shop, back to top">
-        <span class="wordmark__square" aria-hidden="true"></span>es batu vidigal
+        ES BATU VIDIGAL
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
         <span class="sr-only">Open menu</span>
@@ -75,13 +75,13 @@
     <!-- 3. About Us / Our Story -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about__grid">
-        <div class="about__visual reveal">
+        <div class="about__visual reveal" data-from="left">
           <div class="about__frame">
             <img src="images/ice.webp" srcset="images/ice-small.webp 900w, images/ice.webp 1800w" sizes="(max-width: 960px) 90vw, 460px"
                  width="1800" height="1197" loading="lazy" alt="Close-up of clear ice cubes piled together.">
           </div>
         </div>
-        <div class="about__text reveal">
+        <div class="about__text reveal" data-from="right">
           <p class="eyebrow">Our story</p>
           <h2 class="display-panel" id="about-title">Our Story: Ice Made Close to Home</h2>
           <p class="body">Es Batu Vidigal Shop is a local ice business in Dili, Timor-Leste. In a hot climate, good ice keeps drinks cold, food fresh and the day's catch safe on the way to market. We make it simple to get.</p>
@@ -101,7 +101,7 @@
           <h2 class="display-cta" id="products-title">Three Kinds of Ice: One Clean Standard</h2>
         </div>
         <ul class="cards">
-          <li class="card reveal" style="--d:0s">
+          <li class="card reveal" data-from="left" style="--d:0s">
             <img class="card__img" src="images/ice-small.webp" width="900" height="598" loading="lazy" alt="" style="--pos: 50% 35%; --zoom: 1.6">
             <div class="card__body">
               <h3 class="card-title">Es Batu Kubu<br>Ice Cubes</h3>
@@ -115,7 +115,7 @@
               <p class="body-s">Small pieces for juices, es campur and shaved-ice desserts, and for packing fish, meat and vegetables in cool boxes.</p>
             </div>
           </li>
-          <li class="card reveal" style="--d:.24s">
+          <li class="card reveal" data-from="right" style="--d:.24s">
             <img class="card__img" src="images/ice-small.webp" width="900" height="598" loading="lazy" alt="" style="--pos: 80% 70%; --zoom: 1.9">
             <div class="card__body">
               <h3 class="card-title">Es Batu Blok<br>Block Ice</h3>
@@ -131,7 +131,7 @@
             <p class="body">Every size comes with free delivery.</p>
           </div>
           <ul class="prices__list">
-            <li class="price reveal" style="--d:0s">
+            <li class="price reveal" data-from="left" style="--d:0s">
               <span class="price__kg">5 kg</span>
               <span class="price__amount" data-price="1.25">$1.25</span>
               <span class="body-s">For home and small parties</span>
@@ -142,7 +142,7 @@
               <span class="price__amount" data-price="2.50">$2.50</span>
               <span class="body-s">For kiosks, cafés and cool boxes</span>
             </li>
-            <li class="price reveal" style="--d:.2s">
+            <li class="price reveal" data-from="right" style="--d:.2s">
               <span class="price__kg">20 kg</span>
               <span class="price__amount" data-price="5.00">$5.00</span>
               <span class="body-s">For restaurants, events and boats</span>
@@ -189,7 +189,7 @@
       <div class="cta__photo cta__photo--left" aria-hidden="true"></div>
       <div class="cta__photo cta__photo--right" aria-hidden="true"></div>
       <div class="container cta__inner">
-        <div class="cta__text reveal">
+        <div class="cta__text reveal" data-from="left">
           <h2 class="display-cta" id="contact-title">Need ice today?</h2>
           <p class="lead">Reach out to our team now.</p>
           <ul class="contact-list">
@@ -200,7 +200,7 @@
           </ul>
         </div>
 
-        <form class="order reveal" style="--d:.15s" id="order-form" novalidate>
+        <form class="order reveal" data-from="right" style="--d:.15s" id="order-form" novalidate>
           <p class="order__intro body-s">Send us your order. The form opens WhatsApp with your message ready to send.</p>
           <div class="field">
             <label for="name">Your name</label>
@@ -246,7 +246,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div>
-        <a class="wordmark" href="#top"><span class="wordmark__square" aria-hidden="true"></span>es batu vidigal</a>
+        <a class="wordmark" href="#top">ES BATU VIDIGAL</a>
         <p class="body-s footer__note">Clean ice from Dili, Timor-Leste. +670 75717580. &copy; <span id="year">2026</span> Es Batu Vidigal Shop.</p>
       </div>
       <ul class="footer__links">
@@ -255,12 +255,13 @@
         <li><a href="#why">Why Us</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="icon-btn" href="#top" aria-label="Back to top">
-        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 4 3.5 10.5l1.4 1.4L9 7.8V16h2V7.8l4.1 4.1 1.4-1.4Z" fill="currentColor"/></svg>
-      </a>
     </div>
     <div class="footer__fog" aria-hidden="true"></div>
   </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 4 3.5 10.5l1.4 1.4L9 7.8V16h2V7.8l4.1 4.1 1.4-1.4Z" fill="currentColor"/></svg>
+  </button>
 
   <a class="fab" href="#contact" aria-label="Order ice: go to the order form">order ice</a>
 
