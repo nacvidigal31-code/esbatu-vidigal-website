@@ -47,6 +47,7 @@
 
   <!-- 1. Navbar / Header -->
   <header class="nav" id="top">
+    <div class="nav__progress" aria-hidden="true"></div>
     <div class="nav__inner">
       <a class="wordmark" href="#top" aria-label="Es Batu Vidigal Shop, back to top">
         <span class="wordmark__square" aria-hidden="true"></span>es batu vidigal
@@ -70,15 +71,16 @@
     <!-- 2. Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__lines" aria-hidden="true"></div>
+      <div class="frost" aria-hidden="true"></div>
       <div class="hero__cubes" aria-hidden="true">
         <svg class="cube cube--side cube--left"><use href="#cube"/></svg>
         <svg class="cube cube--hero"><use href="#cube"/></svg>
         <svg class="cube cube--side cube--right"><use href="#cube"/></svg>
       </div>
       <div class="hero__content">
-        <h1 class="display-hero" id="hero-title">Es Batu Vidigal: Clear Ice for Timor-Leste</h1>
-        <p class="lead">Clean, hard-frozen ice for homes, shops, events and the sea.</p>
-        <div class="hero__actions">
+        <h1 class="display-hero hero-in" style="--d:.15s" id="hero-title">Es Batu Vidigal: Clear Ice for Timor-Leste</h1>
+        <p class="lead hero-in" style="--d:.35s">Clean, hard-frozen ice for homes, shops, events and the sea.</p>
+        <div class="hero__actions hero-in" style="--d:.5s">
           <a class="btn" href="#products">see our ice</a>
           <a class="btn btn--quiet" href="#contact">contact us</a>
         </div>
@@ -113,7 +115,7 @@
           <h2 class="display-cta" id="products-title">Three Kinds of Ice: One Clean Standard</h2>
         </div>
         <ul class="cards">
-          <li class="card card--frame reveal">
+          <li class="card card--frame reveal" style="--d:0s">
             <svg class="cube cube--card cube--hang" aria-hidden="true"><use href="#cube"/></svg>
             <div class="card__body">
               <h3 class="card-title">Es Batu Kubu<br>Ice Cubes</h3>
@@ -121,7 +123,7 @@
               <p class="card__price">Bag size and price: <span class="placeholder">[e.g. 2 kg · $0.00]</span></p>
             </div>
           </li>
-          <li class="card card--photo card--crushed reveal">
+          <li class="card card--photo card--crushed reveal" style="--d:.12s">
             <div class="card__art" aria-hidden="true">
               <svg class="cube cube--chip c1"><use href="#cube"/></svg>
               <svg class="cube cube--chip c2"><use href="#cube"/></svg>
@@ -135,7 +137,7 @@
               <p class="card__price">Bag size and price: <span class="placeholder">[e.g. 5 kg · $0.00]</span></p>
             </div>
           </li>
-          <li class="card card--photo card--block reveal">
+          <li class="card card--photo card--block reveal" style="--d:.24s">
             <div class="card__art" aria-hidden="true">
               <svg class="cube cube--block"><use href="#cube"/></svg>
             </div>
@@ -160,19 +162,19 @@
             <p class="lead panel__kicker">Four things we keep the same in every bag.</p>
           </div>
           <ol class="specs">
-            <li>
+            <li class="reveal" style="--d:0.00s">
               <h3 class="spec-title">1. Clean Water</h3>
               <p class="body-s">We freeze clean, treated water, so the ice is safe to put straight into a drink.</p>
             </li>
-            <li>
+            <li class="reveal" style="--d:0.10s">
               <h3 class="spec-title">2. Slow Melt, Pure Taste</h3>
               <p class="body-s">Hard-frozen ice melts slowly and leaves no smell or taste behind.</p>
             </li>
-            <li>
+            <li class="reveal" style="--d:0.20s">
               <h3 class="spec-title">3. Fresh Every Day</h3>
               <p class="body-s">Packed the day you buy it, in sealed bags that are easy to carry.</p>
             </li>
-            <li>
+            <li class="reveal" style="--d:0.30s">
               <h3 class="spec-title">4. Local and Ready</h3>
               <p class="body-s">A Timor-Leste business close to you. Order ahead for events and large amounts.</p>
             </li>
@@ -196,7 +198,7 @@
           </ul>
         </div>
 
-        <form class="order reveal" id="order-form" novalidate>
+        <form class="order reveal" style="--d:.15s" id="order-form" novalidate>
           <p class="order__intro body-s">Send us your order. The form opens WhatsApp with your message ready to send.</p>
           <div class="field">
             <label for="name">Your name</label>
@@ -246,6 +248,8 @@
     </div>
     <div class="footer__fog" aria-hidden="true"></div>
   </footer>
+
+  <a class="fab" href="#contact" aria-label="Order ice: go to the order form">order ice</a>
 
   <script src="script.js"></script>
 </body>
