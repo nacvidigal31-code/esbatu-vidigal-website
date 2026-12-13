@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Es Batu Vidigal Shop: Clear Ice from Timor-Leste</title>
+  <meta name="claude:search" content="A one-page landing website for an ice shop selling ice cubes, crushed ice and block ice in Timor-Leste. Visitors read the story, compare products and send an order through a WhatsApp order form. Dark night background with glowing blue ice cubes, serif headlines and outline buttons.">
+  <meta name="description" content="Es Batu Vidigal Shop makes and sells clean, clear ice in Timor-Leste: ice cubes, crushed ice and block ice for homes, shops, events and fishermen.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@300;400;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Reusable ice cube drawing -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e6f6ff" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#9fe6ff" stop-opacity=".55"/>
+      </linearGradient>
+      <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4fb8ff" stop-opacity=".75"/>
+        <stop offset="1" stop-color="#0d3a9e" stop-opacity=".9"/>
+      </linearGradient>
+      <linearGradient id="cubeRight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e6fff" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#0a1a4a" stop-opacity=".95"/>
+      </linearGradient>
+      <radialGradient id="cubeCore" cx=".5" cy=".7" r=".5">
+        <stop offset="0" stop-color="#e6f6ff" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#4fb8ff" stop-opacity="0"/>
+      </radialGradient>
+      <symbol id="cube" viewBox="0 0 200 210">
+        <path d="M100 8 186 52 100 98 14 52Z" fill="url(#cubeTop)"/>
+        <path d="M14 52 100 98 100 202 14 156Z" fill="url(#cubeLeft)"/>
+        <path d="M186 52 100 98 100 202 186 156Z" fill="url(#cubeRight)"/>
+        <ellipse cx="100" cy="150" rx="58" ry="44" fill="url(#cubeCore)"/>
+        <path d="M100 8 186 52 100 98 14 52Z M14 52 100 98 100 202 14 156Z M186 52 100 98 100 202 186 156Z" fill="none" stroke="#e6f6ff" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M34 62 60 76M110 110 120 172" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. Navbar / Header -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="wordmark" href="#top" aria-label="Es Batu Vidigal Shop, back to top">
+        <span class="wordmark__square" aria-hidden="true"></span>es batu vidigal
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Open menu</span>
+        <span class="nav__bars" aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Main">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__lines" aria-hidden="true"></div>
+      <div class="hero__cubes" aria-hidden="true">
+        <svg class="cube cube--side cube--left"><use href="#cube"/></svg>
+        <svg class="cube cube--hero"><use href="#cube"/></svg>
+        <svg class="cube cube--side cube--right"><use href="#cube"/></svg>
+      </div>
+      <div class="hero__content">
+        <h1 class="display-hero" id="hero-title">Es Batu Vidigal: Clear Ice for Timor-Leste</h1>
+        <p class="lead">Clean, hard-frozen ice for homes, shops, events and the sea.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#products">see our ice</a>
+          <a class="btn btn--quiet" href="#contact">contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About Us / Our Story -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__visual reveal" aria-hidden="true">
+          <div class="about__frame">
+            <svg class="cube cube--about"><use href="#cube"/></svg>
+          </div>
+        </div>
+        <div class="about__text reveal">
+          <p class="eyebrow">Our story</p>
+          <h2 class="display-panel" id="about-title">Our Story: Ice Made Close to Home</h2>
+          <p class="body">Es Batu Vidigal Shop is a local ice business in Timor-Leste. In a hot climate, good ice keeps drinks cold, food fresh and the day's catch safe on the way to market. We make it simple to get.</p>
+          <p class="body">We freeze clean water slowly so the ice comes out hard and clear, then pack it the same day. You can buy a single bag for home or a regular supply for your kiosk, restaurant or boat.</p>
+          <p class="body placeholder">[Add your story here: who started the shop, the year it opened, and where in Timor-Leste you are.]</p>
+          <a class="btn" href="#contact">order ice</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Products -->
+    <section class="section products" id="products" aria-labelledby="products-title">
+      <p class="watermark" aria-hidden="true">PRODUCTS</p>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our ice</p>
+          <h2 class="display-cta" id="products-title">Three Kinds of Ice: One Clean Standard</h2>
+        </div>
+        <ul class="cards">
+          <li class="card card--frame reveal">
+            <svg class="cube cube--card cube--hang" aria-hidden="true"><use href="#cube"/></svg>
+            <div class="card__body">
+              <h3 class="card-title">Es Batu Kubu<br>Ice Cubes</h3>
+              <p class="body-s">Even, clear cubes for drinks at home, in cafés and at parties. They melt slowly, so drinks stay cold and strong.</p>
+              <p class="card__price">Bag size and price: <span class="placeholder">[e.g. 2 kg · $0.00]</span></p>
+            </div>
+          </li>
+          <li class="card card--photo card--crushed reveal">
+            <div class="card__art" aria-hidden="true">
+              <svg class="cube cube--chip c1"><use href="#cube"/></svg>
+              <svg class="cube cube--chip c2"><use href="#cube"/></svg>
+              <svg class="cube cube--chip c3"><use href="#cube"/></svg>
+              <svg class="cube cube--chip c4"><use href="#cube"/></svg>
+              <svg class="cube cube--chip c5"><use href="#cube"/></svg>
+            </div>
+            <div class="card__body">
+              <h3 class="card-title">Es Batu Rai<br>Crushed Ice</h3>
+              <p class="body-s">Small pieces for juices, es campur and shaved-ice desserts, and for packing fish, meat and vegetables in cool boxes.</p>
+              <p class="card__price">Bag size and price: <span class="placeholder">[e.g. 5 kg · $0.00]</span></p>
+            </div>
+          </li>
+          <li class="card card--photo card--block reveal">
+            <div class="card__art" aria-hidden="true">
+              <svg class="cube cube--block"><use href="#cube"/></svg>
+            </div>
+            <div class="card__body">
+              <h3 class="card-title">Es Batu Blok<br>Block Ice</h3>
+              <p class="body-s">Large solid blocks that last the longest. Made for fishermen, market sellers, events and long trips into the districts.</p>
+              <p class="card__price">Block size and price: <span class="placeholder">[e.g. 25 kg · $0.00]</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Why Choose Us -->
+    <section class="section why" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <article class="panel reveal">
+          <div class="panel__head">
+            <div class="hero__lines hero__lines--panel" aria-hidden="true"></div>
+            <svg class="cube cube--panel" aria-hidden="true"><use href="#cube"/></svg>
+            <h2 class="display-panel" id="why-title">Why Choose Us:<br>Ice You Can Trust</h2>
+            <p class="lead panel__kicker">Four things we keep the same in every bag.</p>
+          </div>
+          <ol class="specs">
+            <li>
+              <h3 class="spec-title">1. Clean Water</h3>
+              <p class="body-s">We freeze clean, treated water, so the ice is safe to put straight into a drink.</p>
+            </li>
+            <li>
+              <h3 class="spec-title">2. Slow Melt, Pure Taste</h3>
+              <p class="body-s">Hard-frozen ice melts slowly and leaves no smell or taste behind.</p>
+            </li>
+            <li>
+              <h3 class="spec-title">3. Fresh Every Day</h3>
+              <p class="body-s">Packed the day you buy it, in sealed bags that are easy to carry.</p>
+            </li>
+            <li>
+              <h3 class="spec-title">4. Local and Ready</h3>
+              <p class="body-s">A Timor-Leste business close to you. Order ahead for events and large amounts.</p>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Contact / Call to Action -->
+    <section class="section cta" id="contact" aria-labelledby="contact-title">
+      <svg class="cube cube--cta cube--cta-left" aria-hidden="true"><use href="#cube"/></svg>
+      <svg class="cube cube--cta cube--cta-right" aria-hidden="true"><use href="#cube"/></svg>
+      <div class="container cta__inner">
+        <div class="cta__text reveal">
+          <h2 class="display-cta" id="contact-title">Need ice today?</h2>
+          <p class="lead">Reach out to our team now.</p>
+          <ul class="contact-list">
+            <li><span class="contact-list__label">WhatsApp / phone</span> <span class="placeholder">[+670 0000 0000]</span></li>
+            <li><span class="contact-list__label">Address</span> <span class="placeholder">[Street, suco, municipality]</span></li>
+            <li><span class="contact-list__label">Opening hours</span> <span class="placeholder">[Mon to Sat, 07:00 to 18:00]</span></li>
+          </ul>
+        </div>
+
+        <form class="order reveal" id="order-form" novalidate>
+          <p class="order__intro body-s">Send us your order. The form opens WhatsApp with your message ready to send.</p>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="field__error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="product">Product</label>
+            <select id="product" name="product">
+              <option>Es Batu Kubu (ice cubes)</option>
+              <option>Es Batu Rai (crushed ice)</option>
+              <option>Es Batu Blok (block ice)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qty">How many bags or blocks</label>
+            <input id="qty" name="qty" type="number" min="1" value="1" inputmode="numeric" required>
+            <p class="field__error" id="qty-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="note">Note <span class="field__opt">(optional)</span></label>
+            <textarea id="note" name="note" rows="3" placeholder="Pickup time, delivery place, event date"></textarea>
+          </div>
+          <button class="btn" type="submit">send order</button>
+          <p class="order__result body-s" id="order-result" aria-live="polite" hidden>Your message is ready. <a id="order-link" href="#" target="_blank" rel="noopener">Open WhatsApp to send it</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a class="wordmark" href="#top"><span class="wordmark__square" aria-hidden="true"></span>es batu vidigal</a>
+        <p class="body-s footer__note">Clean ice from Timor-Leste. &copy; <span id="year">2026</span> Es Batu Vidigal Shop.</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="icon-btn" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 4 3.5 10.5l1.4 1.4L9 7.8V16h2V7.8l4.1 4.1 1.4-1.4Z" fill="currentColor"/></svg>
+      </a>
+    </div>
+    <div class="footer__fog" aria-hidden="true"></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
