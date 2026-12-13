@@ -4,8 +4,8 @@
 
   document.documentElement.classList.add("js");
 
-  // Replace with the shop's WhatsApp number, digits only, with country code (670 for Timor-Leste).
-  var WHATSAPP_NUMBER = "67000000000";
+  // Shop WhatsApp number, digits only, with country code (670 for Timor-Leste).
+  var WHATSAPP_NUMBER = "67075717580";
 
   var nav = document.querySelector(".nav");
   var toggle = document.querySelector(".nav__toggle");
@@ -86,10 +86,14 @@
     if (!n || n < 1) { showError(qty, "Please enter 1 or more."); ok = false; } else showError(qty, "");
     if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
 
+    var size = form.elements.size;
+    var kg = size.value;
+    var total = n * parseFloat(size.options[size.selectedIndex].getAttribute("data-price"));
     var text = "Hello Es Batu Vidigal, my name is " + name.value.trim() + ". " +
-      "I would like to order " + n + " x " + form.elements.product.value + ".";
+      "I would like to order " + n + " x " + kg + " kg bag of " + form.elements.product.value +
+      ". Total $" + total.toFixed(2) + ".";
     var note = form.elements.note.value.trim();
-    if (note) text += " Note: " + note;
+    if (note) text += " Delivery and note: " + note;
 
     var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
     var result = document.getElementById("order-result");
@@ -105,7 +109,8 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var hero = document.querySelector(".hero");
-  var heroCubes = document.querySelector(".hero__cubes");
+  var heroPhoto = document.querySelector(".hero__photo");
+  var posterCard = document.querySelector(".poster__card");
   var fab = document.querySelector(".fab");
   var contact = document.getElementById("contact");
 
@@ -118,8 +123,8 @@
     nav.style.setProperty("--progress", max > 0 ? (y / max).toFixed(4) : 0);
 
     if (!reduceMotion && y < hero.offsetHeight) {
-      heroCubes.style.setProperty("--py", (y * 0.35 + mouseY).toFixed(1) + "px");
-      heroCubes.style.setProperty("--px", mouseX.toFixed(1) + "px");
+      heroPhoto.style.setProperty("--py", (y * 0.3 + mouseY).toFixed(1) + "px");
+      heroPhoto.style.setProperty("--px", mouseX.toFixed(1) + "px");
     }
 
     var pastHero = y > hero.offsetHeight * 0.7;
@@ -136,11 +141,21 @@
   if (!reduceMotion && finePointer) {
     hero.addEventListener("pointermove", function (e) {
       var r = hero.getBoundingClientRect();
-      mouseX = ((e.clientX - r.left) / r.width - 0.5) * -30;
-      mouseY = ((e.clientY - r.top) / r.height - 0.5) * -20;
+      var nx = (e.clientX - r.left) / r.width - 0.5;
+      var ny = (e.clientY - r.top) / r.height - 0.5;
+      mouseX = nx * -30;
+      mouseY = ny * -20;
+      // The poster turns toward the pointer
+      posterCard.style.setProperty("--ry", (nx * 16).toFixed(2) + "deg");
+      posterCard.style.setProperty("--rx", (ny * -12).toFixed(2) + "deg");
       requestFrame();
     });
-    hero.addEventListener("pointerleave", function () { mouseX = 0; mouseY = 0; requestFrame(); });
+    hero.addEventListener("pointerleave", function () {
+      mouseX = 0; mouseY = 0;
+      posterCard.style.setProperty("--ry", "0deg");
+      posterCard.style.setProperty("--rx", "0deg");
+      requestFrame();
+    });
 
     // 8. Product cards tilt toward the pointer
     document.querySelectorAll(".card").forEach(function (card) {
@@ -189,6 +204,42 @@
     wm.observe(products);
   } else {
     products.classList.add("is-visible");
+  }
+
+
+  // 11. Order total updates as size and quantity change
+  var totalEl = document.getElementById("order-total");
+  function updateTotal() {
+    var size = form.elements.size;
+    var n = parseInt(form.elements.qty.value, 10) || 0;
+    var price = parseFloat(size.options[size.selectedIndex].getAttribute("data-price"));
+    totalEl.textContent = "$" + (Math.max(n, 0) * price).toFixed(2);
+  }
+  form.elements.size.addEventListener("change", updateTotal);
+  form.elements.qty.addEventListener("input", updateTotal);
+  updateTotal();
+
+  // 12. Prices count up when the price list comes into view
+  var amounts = document.querySelectorAll(".price__amount");
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute("data-price"));
+    var start = null;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / 900, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = "$" + (target * eased).toFixed(2);
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var priceObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { countUp(entry.target); priceObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    amounts.forEach(function (el) { priceObs.observe(el); });
   }
 
   // 6. Current year in the footer

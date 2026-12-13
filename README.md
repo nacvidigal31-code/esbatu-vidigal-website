@@ -8,6 +8,7 @@ Built with plain HTML, vanilla CSS and vanilla JavaScript. No frameworks and no 
 
 - `index.html`: page structure (navbar, hero, about, products, why choose us, contact, footer)
 - `styles.css`: design tokens and layout, responsive for phone, tablet and desktop
+- `images/`: ice photo and the Christmas promotion poster (WebP)
 - `script.js`: mobile menu, sticky navbar, active section link, scroll fade-in, WhatsApp order form
 
 ## Run it
@@ -16,4 +17,4 @@ Open `index.html` in a browser.
 
 ## Still to fill in
 
-Text in blue italic brackets on the page is a placeholder: the shop's story, bag sizes and prices, phone/WhatsApp, address and opening hours. Set the WhatsApp number in `WHATSAPP_NUMBER` at the top of `script.js`.
+Text in blue italic brackets on the page is a placeholder: the founder and the year the shop opened. The WhatsApp number used by the order form is `WHATSAPP_NUMBER` at the top of `script.js`.

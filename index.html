@@ -4,46 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Es Batu Vidigal Shop: Clear Ice from Timor-Leste</title>
-  <meta name="claude:search" content="A one-page landing website for an ice shop selling ice cubes, crushed ice and block ice in Timor-Leste. Visitors read the story, compare products and send an order through a WhatsApp order form. Dark night background with glowing blue ice cubes, serif headlines and outline buttons.">
-  <meta name="description" content="Es Batu Vidigal Shop makes and sells clean, clear ice in Timor-Leste: ice cubes, crushed ice and block ice for homes, shops, events and fishermen.">
+  <meta name="claude:search" content="A one-page landing website for an ice shop in Dili, Timor-Leste, selling ice in 5, 10 and 20 kg bags with free delivery. Visitors see a Christmas promotion poster, read the story, compare prices and send an order through a WhatsApp order form. Dark night background with real ice-cube photography, serif headlines and outline buttons.">
+  <meta name="description" content="Es Batu Vidigal Shop sells clean ice in Dili, Timor-Leste: 5 kg $1.25, 10 kg $2.50, 20 kg $5.00, with free delivery. Open 07:00 to 22:00. Call +670 75717580.">
   <meta name="theme-color" content="#05070f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@300;400;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+  <link rel="preload" as="image" href="images/promo-natal.webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Reusable ice cube drawing -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#e6f6ff" stop-opacity=".95"/>
-        <stop offset="1" stop-color="#9fe6ff" stop-opacity=".55"/>
-      </linearGradient>
-      <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#4fb8ff" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#0d3a9e" stop-opacity=".9"/>
-      </linearGradient>
-      <linearGradient id="cubeRight" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1e6fff" stop-opacity=".8"/>
-        <stop offset="1" stop-color="#0a1a4a" stop-opacity=".95"/>
-      </linearGradient>
-      <radialGradient id="cubeCore" cx=".5" cy=".7" r=".5">
-        <stop offset="0" stop-color="#e6f6ff" stop-opacity=".9"/>
-        <stop offset="1" stop-color="#4fb8ff" stop-opacity="0"/>
-      </radialGradient>
-      <symbol id="cube" viewBox="0 0 200 210">
-        <path d="M100 8 186 52 100 98 14 52Z" fill="url(#cubeTop)"/>
-        <path d="M14 52 100 98 100 202 14 156Z" fill="url(#cubeLeft)"/>
-        <path d="M186 52 100 98 100 202 186 156Z" fill="url(#cubeRight)"/>
-        <ellipse cx="100" cy="150" rx="58" ry="44" fill="url(#cubeCore)"/>
-        <path d="M100 8 186 52 100 98 14 52Z M14 52 100 98 100 202 14 156Z M186 52 100 98 100 202 186 156Z" fill="none" stroke="#e6f6ff" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M34 62 60 76M110 110 120 172" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
-      </symbol>
-    </defs>
-  </svg>
 
   <!-- 1. Navbar / Header -->
   <header class="nav" id="top">
@@ -70,37 +41,52 @@
   <main id="main">
     <!-- 2. Hero -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__photo" aria-hidden="true"></div>
       <div class="hero__lines" aria-hidden="true"></div>
       <div class="frost" aria-hidden="true"></div>
-      <div class="hero__cubes" aria-hidden="true">
-        <svg class="cube cube--side cube--left"><use href="#cube"/></svg>
-        <svg class="cube cube--hero"><use href="#cube"/></svg>
-        <svg class="cube cube--side cube--right"><use href="#cube"/></svg>
-      </div>
-      <div class="hero__content">
-        <h1 class="display-hero hero-in" style="--d:.15s" id="hero-title">Es Batu Vidigal: Clear Ice for Timor-Leste</h1>
-        <p class="lead hero-in" style="--d:.35s">Clean, hard-frozen ice for homes, shops, events and the sea.</p>
-        <div class="hero__actions hero-in" style="--d:.5s">
-          <a class="btn" href="#products">see our ice</a>
-          <a class="btn btn--quiet" href="#contact">contact us</a>
+
+      <div class="hero__inner">
+        <div class="hero__content">
+          <p class="badge hero-in" style="--d:.05s"><span class="badge__dot" aria-hidden="true"></span>Promosaun Selebrasaun Natal</p>
+          <h1 class="display-hero hero-in" style="--d:.15s" id="hero-title">Es Batu Vidigal: Clear Ice for Timor-Leste</h1>
+          <p class="lead hero-in" style="--d:.35s">Clean, hard-frozen ice for homes, shops, events and the sea. Free delivery, open 07:00 to 22:00.</p>
+          <p class="hero__price hero-in" style="--d:.45s">10 kg for <strong>$2.50</strong></p>
+          <div class="hero__actions hero-in" style="--d:.55s">
+            <a class="btn" href="#contact">order now</a>
+            <a class="btn btn--quiet" href="#prices">see prices</a>
+          </div>
         </div>
+
+        <figure class="poster">
+          <div class="poster__glow" aria-hidden="true"></div>
+          <div class="poster__card">
+            <img src="images/promo-natal.webp" srcset="images/promo-natal-small.webp 640w, images/promo-natal.webp 1080w" sizes="(max-width: 720px) 80vw, 420px"
+                 width="1080" height="1350"
+                 alt="Christmas promotion poster: Es Batu Vidigal, 10 kg for $2.50, free delivery, phone +670 75717580, Dili, open 07:00 to 22:00.">
+            <span class="poster__shine" aria-hidden="true"></span>
+          </div>
+          <span class="poster__flake f1" aria-hidden="true">&#10052;</span>
+          <span class="poster__flake f2" aria-hidden="true">&#10052;</span>
+          <span class="poster__flake f3" aria-hidden="true">&#10052;</span>
+        </figure>
       </div>
     </section>
 
     <!-- 3. About Us / Our Story -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about__grid">
-        <div class="about__visual reveal" aria-hidden="true">
+        <div class="about__visual reveal">
           <div class="about__frame">
-            <svg class="cube cube--about"><use href="#cube"/></svg>
+            <img src="images/ice.webp" srcset="images/ice-small.webp 900w, images/ice.webp 1800w" sizes="(max-width: 960px) 90vw, 460px"
+                 width="1800" height="1197" loading="lazy" alt="Close-up of clear ice cubes piled together.">
           </div>
         </div>
         <div class="about__text reveal">
           <p class="eyebrow">Our story</p>
           <h2 class="display-panel" id="about-title">Our Story: Ice Made Close to Home</h2>
-          <p class="body">Es Batu Vidigal Shop is a local ice business in Timor-Leste. In a hot climate, good ice keeps drinks cold, food fresh and the day's catch safe on the way to market. We make it simple to get.</p>
-          <p class="body">We freeze clean water slowly so the ice comes out hard and clear, then pack it the same day. You can buy a single bag for home or a regular supply for your kiosk, restaurant or boat.</p>
-          <p class="body placeholder">[Add your story here: who started the shop, the year it opened, and where in Timor-Leste you are.]</p>
+          <p class="body">Es Batu Vidigal Shop is a local ice business in Dili, Timor-Leste. In a hot climate, good ice keeps drinks cold, food fresh and the day's catch safe on the way to market. We make it simple to get.</p>
+          <p class="body">We freeze clean water slowly so the ice comes out hard and clear, then pack it the same day. You can buy a single bag for home or a regular supply for your kiosk, restaurant or boat, and we deliver it for free.</p>
+          <p class="body placeholder">[Add your story here: who started the shop and the year it opened.]</p>
           <a class="btn" href="#contact">order ice</a>
         </div>
       </div>
@@ -115,39 +101,54 @@
           <h2 class="display-cta" id="products-title">Three Kinds of Ice: One Clean Standard</h2>
         </div>
         <ul class="cards">
-          <li class="card card--frame reveal" style="--d:0s">
-            <svg class="cube cube--card cube--hang" aria-hidden="true"><use href="#cube"/></svg>
+          <li class="card reveal" style="--d:0s">
+            <img class="card__img" src="images/ice-small.webp" width="900" height="598" loading="lazy" alt="" style="--pos: 50% 35%; --zoom: 1.6">
             <div class="card__body">
               <h3 class="card-title">Es Batu Kubu<br>Ice Cubes</h3>
               <p class="body-s">Even, clear cubes for drinks at home, in cafés and at parties. They melt slowly, so drinks stay cold and strong.</p>
-              <p class="card__price">Bag size and price: <span class="placeholder">[e.g. 2 kg · $0.00]</span></p>
             </div>
           </li>
-          <li class="card card--photo card--crushed reveal" style="--d:.12s">
-            <div class="card__art" aria-hidden="true">
-              <svg class="cube cube--chip c1"><use href="#cube"/></svg>
-              <svg class="cube cube--chip c2"><use href="#cube"/></svg>
-              <svg class="cube cube--chip c3"><use href="#cube"/></svg>
-              <svg class="cube cube--chip c4"><use href="#cube"/></svg>
-              <svg class="cube cube--chip c5"><use href="#cube"/></svg>
-            </div>
+          <li class="card reveal" style="--d:.12s">
+            <img class="card__img" src="images/ice-small.webp" width="900" height="598" loading="lazy" alt="" style="--pos: 15% 60%; --zoom: 2.4">
             <div class="card__body">
               <h3 class="card-title">Es Batu Rai<br>Crushed Ice</h3>
               <p class="body-s">Small pieces for juices, es campur and shaved-ice desserts, and for packing fish, meat and vegetables in cool boxes.</p>
-              <p class="card__price">Bag size and price: <span class="placeholder">[e.g. 5 kg · $0.00]</span></p>
             </div>
           </li>
-          <li class="card card--photo card--block reveal" style="--d:.24s">
-            <div class="card__art" aria-hidden="true">
-              <svg class="cube cube--block"><use href="#cube"/></svg>
-            </div>
+          <li class="card reveal" style="--d:.24s">
+            <img class="card__img" src="images/ice-small.webp" width="900" height="598" loading="lazy" alt="" style="--pos: 80% 70%; --zoom: 1.9">
             <div class="card__body">
               <h3 class="card-title">Es Batu Blok<br>Block Ice</h3>
-              <p class="body-s">Large solid blocks that last the longest. Made for fishermen, market sellers, events and long trips into the districts.</p>
-              <p class="card__price">Block size and price: <span class="placeholder">[e.g. 25 kg · $0.00]</span></p>
+              <p class="body-s">Large solid ice that lasts the longest. Made for fishermen, market sellers, events and long trips into the districts.</p>
             </div>
           </li>
         </ul>
+
+        <!-- Price list -->
+        <div class="prices" id="prices">
+          <div class="prices__head reveal">
+            <h3 class="display-cta prices__title">Price List: Simple and Fair</h3>
+            <p class="body">Every size comes with free delivery.</p>
+          </div>
+          <ul class="prices__list">
+            <li class="price reveal" style="--d:0s">
+              <span class="price__kg">5 kg</span>
+              <span class="price__amount" data-price="1.25">$1.25</span>
+              <span class="body-s">For home and small parties</span>
+            </li>
+            <li class="price price--featured reveal" style="--d:.1s">
+              <span class="price__tag">Promosaun</span>
+              <span class="price__kg">10 kg</span>
+              <span class="price__amount" data-price="2.50">$2.50</span>
+              <span class="body-s">For kiosks, cafés and cool boxes</span>
+            </li>
+            <li class="price reveal" style="--d:.2s">
+              <span class="price__kg">20 kg</span>
+              <span class="price__amount" data-price="5.00">$5.00</span>
+              <span class="body-s">For restaurants, events and boats</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -156,27 +157,27 @@
       <div class="container">
         <article class="panel reveal">
           <div class="panel__head">
+            <div class="panel__photo" aria-hidden="true"></div>
             <div class="hero__lines hero__lines--panel" aria-hidden="true"></div>
-            <svg class="cube cube--panel" aria-hidden="true"><use href="#cube"/></svg>
             <h2 class="display-panel" id="why-title">Why Choose Us:<br>Ice You Can Trust</h2>
             <p class="lead panel__kicker">Four things we keep the same in every bag.</p>
           </div>
           <ol class="specs">
-            <li class="reveal" style="--d:0.00s">
+            <li class="reveal" style="--d:0s">
               <h3 class="spec-title">1. Clean Water</h3>
               <p class="body-s">We freeze clean, treated water, so the ice is safe to put straight into a drink.</p>
             </li>
-            <li class="reveal" style="--d:0.10s">
+            <li class="reveal" style="--d:.1s">
               <h3 class="spec-title">2. Slow Melt, Pure Taste</h3>
               <p class="body-s">Hard-frozen ice melts slowly and leaves no smell or taste behind.</p>
             </li>
-            <li class="reveal" style="--d:0.20s">
-              <h3 class="spec-title">3. Fresh Every Day</h3>
-              <p class="body-s">Packed the day you buy it, in sealed bags that are easy to carry.</p>
+            <li class="reveal" style="--d:.2s">
+              <h3 class="spec-title">3. Free Delivery</h3>
+              <p class="body-s">We bring your ice to your door at no extra cost. Call or send a WhatsApp message.</p>
             </li>
-            <li class="reveal" style="--d:0.30s">
-              <h3 class="spec-title">4. Local and Ready</h3>
-              <p class="body-s">A Timor-Leste business close to you. Order ahead for events and large amounts.</p>
+            <li class="reveal" style="--d:.3s">
+              <h3 class="spec-title">4. Open Late</h3>
+              <p class="body-s">Open from 07:00 to 22:00, so you can get ice for the evening too.</p>
             </li>
           </ol>
         </article>
@@ -185,16 +186,17 @@
 
     <!-- 6. Contact / Call to Action -->
     <section class="section cta" id="contact" aria-labelledby="contact-title">
-      <svg class="cube cube--cta cube--cta-left" aria-hidden="true"><use href="#cube"/></svg>
-      <svg class="cube cube--cta cube--cta-right" aria-hidden="true"><use href="#cube"/></svg>
+      <div class="cta__photo cta__photo--left" aria-hidden="true"></div>
+      <div class="cta__photo cta__photo--right" aria-hidden="true"></div>
       <div class="container cta__inner">
         <div class="cta__text reveal">
           <h2 class="display-cta" id="contact-title">Need ice today?</h2>
           <p class="lead">Reach out to our team now.</p>
           <ul class="contact-list">
-            <li><span class="contact-list__label">WhatsApp / phone</span> <span class="placeholder">[+670 0000 0000]</span></li>
-            <li><span class="contact-list__label">Address</span> <span class="placeholder">[Street, suco, municipality]</span></li>
-            <li><span class="contact-list__label">Opening hours</span> <span class="placeholder">[Mon to Sat, 07:00 to 18:00]</span></li>
+            <li><span class="contact-list__label">Telefone / WhatsApp</span> <a class="contact-list__big" href="tel:+67075717580">+670 75717580</a></li>
+            <li><span class="contact-list__label">Location</span> <span>Dili, Timor-Leste</span></li>
+            <li><span class="contact-list__label">Oras loke (opening hours)</span> <span>07:00 to 22:00</span></li>
+            <li><span class="contact-list__label">Delivery</span> <span>Free delivery</span></li>
           </ul>
         </div>
 
@@ -213,14 +215,25 @@
               <option>Es Batu Blok (block ice)</option>
             </select>
           </div>
-          <div class="field">
-            <label for="qty">How many bags or blocks</label>
-            <input id="qty" name="qty" type="number" min="1" value="1" inputmode="numeric" required>
-            <p class="field__error" id="qty-error" aria-live="polite"></p>
+          <div class="field-row">
+            <div class="field">
+              <label for="size">Bag size</label>
+              <select id="size" name="size">
+                <option value="5" data-price="1.25">5 kg, $1.25</option>
+                <option value="10" data-price="2.50" selected>10 kg, $2.50</option>
+                <option value="20" data-price="5.00">20 kg, $5.00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qty">How many bags</label>
+              <input id="qty" name="qty" type="number" min="1" value="1" inputmode="numeric" required>
+              <p class="field__error" id="qty-error" aria-live="polite"></p>
+            </div>
           </div>
+          <p class="order__total" aria-live="polite">Total: <strong id="order-total">$2.50</strong> <span class="body-s">with free delivery</span></p>
           <div class="field">
-            <label for="note">Note <span class="field__opt">(optional)</span></label>
-            <textarea id="note" name="note" rows="3" placeholder="Pickup time, delivery place, event date"></textarea>
+            <label for="note">Delivery address and note</label>
+            <textarea id="note" name="note" rows="3" placeholder="Where to deliver, and when"></textarea>
           </div>
           <button class="btn" type="submit">send order</button>
           <p class="order__result body-s" id="order-result" aria-live="polite" hidden>Your message is ready. <a id="order-link" href="#" target="_blank" rel="noopener">Open WhatsApp to send it</a>.</p>
@@ -234,7 +247,7 @@
     <div class="container footer__inner">
       <div>
         <a class="wordmark" href="#top"><span class="wordmark__square" aria-hidden="true"></span>es batu vidigal</a>
-        <p class="body-s footer__note">Clean ice from Timor-Leste. &copy; <span id="year">2026</span> Es Batu Vidigal Shop.</p>
+        <p class="body-s footer__note">Clean ice from Dili, Timor-Leste. +670 75717580. &copy; <span id="year">2026</span> Es Batu Vidigal Shop.</p>
       </div>
       <ul class="footer__links">
         <li><a href="#about">About</a></li>
